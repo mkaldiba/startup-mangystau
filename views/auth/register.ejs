@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= pageTitle %> — СТАРТАП МАҢҒЫСТАУ</title>
+    <link rel="stylesheet" href="/css/styles.css">
+  </head>
+  <body>
+    <%- include('../partials/header') %>
+    <main class="page-shell">
+      <section class="form-card">
+        <p class="eyebrow">Жаңа аккаунт</p>
+        <h1>Тіркелу</h1>
+        <p class="form-intro">Жобалар қауымдастығына қосылыңыз.</p>
+        <% if (error) { %><p class="notice notice-error" role="alert"><%= error %></p><% } %>
+        <form action="/register" method="post" class="form-stack">
+          <label class="field">Атыңыз
+            <input name="name" type="text" value="<%= values.name %>" minlength="2" maxlength="100" autocomplete="name" required>
+          </label>
+          <label class="field">Email <span class="optional">(қалауыңыз бойынша)</span>
+            <input name="email" type="email" value="<%= values.email %>" maxlength="254" autocomplete="email">
+          </label>
+          <label class="field">Телефон нөмірі <span class="optional">(қалауыңыз бойынша)</span>
+            <input name="phone" type="tel" value="<%= values.phone %>" maxlength="24" placeholder="+7 700 123 45 67" autocomplete="tel">
+          </label>
+          <p class="field-hint">Тіркелу үшін email немесе телефон нөмірінің біреуі қажет.</p>
+          <label class="field">Құпиясөз
+            <input name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+          </label>
+          <label class="field">Құпиясөзді қайталаңыз
+            <input name="passwordConfirm" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+          </label>
+          <button class="button-primary" type="submit">Аккаунт ашу</button>
+        </form>
+        <p class="form-switch">Аккаунтыңыз бар ма? <a href="/login">Кіру</a></p>
+      </section>
+    </main>
+  </body>
+</html>

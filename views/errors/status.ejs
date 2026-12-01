@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= statusCode %> — <%= pageTitle %></title>
+    <link rel="stylesheet" href="/css/styles.css">
+  </head>
+  <body>
+    <%- include('../partials/header') %>
+    <main class="page-shell error-shell">
+      <section class="error-card">
+        <p class="error-code"><%= statusCode %></p>
+        <h1><%= pageTitle %></h1>
+        <p><%= message %></p>
+        <a class="button-primary" href="/">Каталогқа оралу</a>
+      </section>
+    </main>
+  </body>
+</html>

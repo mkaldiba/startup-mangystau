@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= pageTitle %> — СТАРТАП МАҢҒЫСТАУ</title>
+    <link rel="stylesheet" href="/css/styles.css">
+  </head>
+  <body>
+    <%- include('../partials/header') %>
+    <main class="page-shell">
+      <section class="form-card startup-form-card">
+        <p class="eyebrow">Стартап маркетплейсі</p>
+        <h1><%= pageTitle %></h1>
+        <p class="form-intro">Жоба алдымен тексеріледі. Мақұлданған соң маркетплейсте жарияланады.</p>
+        <% if (error) { %><p class="notice notice-error" role="alert"><%= error %></p><% } %>
+        <form action="<%= startup.id ? `/startups/${startup.id}/edit` : '/startups' %>" method="post" enctype="multipart/form-data" class="form-stack">
+          <label class="field">Жоба атауы
+            <input name="title" type="text" value="<%= startup.title || '' %>" minlength="3" maxlength="120" required>
+          </label>
+          <label class="field">Қысқаша сипаттама
+            <textarea name="short_description" rows="3" minlength="10" maxlength="300" required><%= startup.short_description || '' %></textarea>
+          </label>
+          <label class="field">Толық сипаттама
+            <textarea name="description" rows="7" minlength="20" maxlength="10000" required><%= startup.description || '' %></textarea>
+          </label>
+          <label class="field">Санат
+            <select name="category" required>
+              <option value="">Санатты таңдаңыз</option>
+              <% categories.forEach((category) => { %>
+                <option value="<%= category %>" <%= startup.category === category ? 'selected' : '' %>><%= category %></option>
+              <% }) %>
+            </select>
+          </label>
+          <label class="field">Бағасы, теңге
+            <input name="price_kzt" type="number" min="0" step="1" value="<%= startup.price_kzt ?? '' %>" required>
+          </label>
+          <% if (startup.cover_path) { %>
+            <div class="current-file">
+              <img src="/startups/<%= startup.id %>/cover" alt="Жобаның мұқабасы">
+              <span>Қазіргі мұқаба. Жаңасын таңдасаңыз ауыстырылады.</span>
+            </div>
+          <% } %>
+          <label class="field">Мұқаба суреті <%= startup.cover_path ? '(қаласаңыз жаңартыңыз)' : '' %>
+            <input name="cover" type="file" accept="image/jpeg,image/png,image/webp" <%= startup.cover_path ? '' : 'required' %>>
+            <span class="field-hint">JPG, PNG немесе WebP; ең көбі 5 МБ.</span>
+          </label>
+          <% if (startup.document_path) { %>
+            <p class="field-hint">Қазіргі құжат: <a href="/startups/<%= startup.id %>/document">PDF файлын жүктеу</a></p>
+          <% } %>
+          <label class="field">Құжат немесе презентация <span class="optional">(PDF, қалауыңыз бойынша)</span>
+            <input name="document" type="file" accept="application/pdf">
+            <span class="field-hint">PDF файлы; ең көбі 10 МБ.</span>
+          </label>
+          <button class="button-primary" type="submit"><%= startup.id ? 'Өзгерістерді сақтау' : 'Модерацияға жіберу' %></button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

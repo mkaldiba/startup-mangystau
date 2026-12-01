@@ -1,0 +1,8 @@
+node_modules/
+.env
+data/*.sqlite
+data/*.sqlite-*
+uploads/startups/covers/*
+!uploads/startups/covers/.gitkeep
+uploads/startups/documents/*
+!uploads/startups/documents/.gitkeep

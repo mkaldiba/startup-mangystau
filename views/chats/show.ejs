@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= pageTitle %> — Хабарламалар</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/chat.js" defer></script>
+  </head>
+  <body>
+    <%- include('../partials/header') %>
+    <main class="page-shell conversation-shell" data-chat-room data-chat-id="<%= chat.id %>" data-current-user-id="<%= currentUserId %>" data-last-message-id="<%= lastMessageId %>">
+      <section class="conversation-card">
+        <header class="conversation-header">
+          <a class="back-link" href="/chats">← Хабарламаларға оралу</a>
+          <div>
+            <p class="eyebrow">
+              <% if (chat.startup_status === 'approved') { %>
+                <a href="/startups/<%= chat.startup_id %>"><%= chat.startup_title %></a>
+              <% } else { %>
+                <%= chat.startup_title %> · Жоба қайта модерацияда
+              <% } %>
+            </p>
+            <h1><%= chat.other_name %></h1>
+          </div>
+        </header>
+        <ol class="message-list" data-message-list aria-live="polite" aria-relevant="additions">
+          <% if (messages.length === 0) { %>
+            <li class="conversation-empty" data-empty-state>Алғашқы хабарламаңызды жазыңыз.</li>
+          <% } %>
+          <% messages.forEach((message) => { %>
+            <li class="message <%= message.sender_id === currentUserId ? 'message-self' : 'message-other' %>" data-message-id="<%= message.id %>">
+              <div class="message-bubble">
+                <div class="message-meta"><strong><%= message.sender_name %></strong><time><%= message.created_at %></time></div>
+                <p><%= message.body %></p>
+              </div>
+            </li>
+          <% }) %>
+        </ol>
+        <% if (error) { %><p class="notice notice-error chat-error" role="alert"><%= error %></p><% } %>
+        <p class="notice notice-error chat-error" data-chat-error role="alert" hidden></p>
+        <form class="message-form" action="/chats/<%= chat.id %>/messages" method="post" data-message-form>
+          <label class="visually-hidden" for="message-body">Хабарлама</label>
+          <textarea id="message-body" name="body" maxlength="5000" rows="2" placeholder="Хабарламаңызды жазыңыз..." required></textarea>
+          <button class="button-primary" type="submit">Жіберу</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

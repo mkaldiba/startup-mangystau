@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= pageTitle %> — СТАРТАП МАҢҒЫСТАУ</title>
+    <link rel="stylesheet" href="/css/styles.css">
+  </head>
+  <body>
+    <%- include('../partials/header') %>
+    <main class="page-shell">
+      <section class="form-card profile-card">
+        <p class="eyebrow">Жеке кабинет</p>
+        <h1>Профиль</h1>
+        <p class="form-intro">Жеке мәліметтеріңізді осы жерден көріп, өзгерте аласыз.</p>
+        <% if (message) { %><p class="notice notice-success"><%= message %></p><% } %>
+        <% if (error) { %><p class="notice notice-error" role="alert"><%= error %></p><% } %>
+        <form action="/profile" method="post" class="form-stack">
+          <label class="field">Атыңыз
+            <input name="name" type="text" value="<%= user.name %>" minlength="2" maxlength="100" autocomplete="name" required>
+          </label>
+          <label class="field">Email
+            <input name="email" type="email" value="<%= user.email || '' %>" maxlength="254" autocomplete="email">
+          </label>
+          <label class="field">Телефон нөмірі
+            <input name="phone" type="tel" value="<%= user.phone || '' %>" maxlength="24" autocomplete="tel">
+          </label>
+          <p class="field-hint">Аккаунтта кемінде бір байланыс дерегі болуы керек. Құпиясөз өзгертілмейді.</p>
+          <button class="button-primary" type="submit">Өзгерістерді сақтау</button>
+        </form>
+      </section>
+      <section class="projects-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Сіздің жобаларыңыз</p>
+            <h2>Стартаптарым</h2>
+          </div>
+          <a class="button-primary" href="/startups/new">Стартап қосу</a>
+        </div>
+        <% if (startups.length === 0) { %>
+          <p class="empty-state">Әзірге стартап қосылмаған. Алғашқы жобаңызды жариялаңыз.</p>
+        <% } else { %>
+          <div class="startup-list">
+            <% startups.forEach((startup) => { %>
+              <article class="startup-row">
+                <div>
+                  <h3><%= startup.title %></h3>
+                  <p><%= startup.short_description %></p>
+                  <span class="status-badge status-<%= startup.status %>">
+                    <%= { pending: 'Тексерілуде', approved: 'Мақұлданды', rejected: 'Қабылданбады' }[startup.status] %>
+                  </span>
+                  <% if (startup.rejection_note) { %><p class="rejection-note">Себебі: <%= startup.rejection_note %></p><% } %>
+                </div>
+                <div class="startup-row-actions">
+                  <strong><%= new Intl.NumberFormat('kk-KZ').format(startup.price_kzt) %> ₸</strong>
+                  <a class="button-secondary" href="/startups/<%= startup.id %>/edit">Өңдеу</a>
+                </div>
+              </article>
+            <% }) %>
+          </div>
+        <% } %>
+      </section>
+    </main>
+  </body>
+</html>

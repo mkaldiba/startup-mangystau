@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= pageTitle %> — СТАРТАП МАҢҒЫСТАУ</title>
+    <link rel="stylesheet" href="/css/styles.css">
+  </head>
+  <body>
+    <%- include('../partials/header') %>
+    <main class="page-shell chats-shell">
+      <section class="chats-heading">
+        <p class="eyebrow">Жеке байланыс</p>
+        <h1>Хабарламалар</h1>
+        <p class="form-intro">Стартап авторларымен сөйлесулеріңіз осында сақталады.</p>
+      </section>
+      <% if (chats.length === 0) { %>
+        <div class="empty-state chats-empty">
+          <h2>Әзірге хат алмасу жоқ</h2>
+          <p>Қызықтырған жобаңызды ашып, авторға хабарлама жібере аласыз.</p>
+          <a class="button-primary" href="/">Жобаларды қарау</a>
+        </div>
+      <% } else { %>
+        <div class="chat-list">
+          <% chats.forEach((chat) => { %>
+            <a class="chat-list-item" href="/chats/<%= chat.id %>">
+              <span class="chat-avatar" aria-hidden="true"><%= chat.other_name.slice(0, 1).toLocaleUpperCase('kk') %></span>
+              <span class="chat-list-content">
+                <strong><%= chat.other_name %></strong>
+                <span class="chat-startup-title"><%= chat.startup_title %></span>
+                <span class="chat-preview"><%= chat.last_message || 'Диалог басталды' %></span>
+              </span>
+              <span class="chat-list-side">
+                <% if (chat.last_message_at) { %><time><%= chat.last_message_at %></time><% } %>
+                <% if (chat.unread_count > 0) { %><span class="unread-badge"> <%= chat.unread_count %> </span><% } %>
+              </span>
+            </a>
+          <% }) %>
+        </div>
+      <% } %>
+    </main>
+  </body>
+</html>

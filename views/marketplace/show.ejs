@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="<%= startup.short_description %>">
+    <title><%= pageTitle %> — СТАРТАП МАҢҒЫСТАУ</title>
+    <link rel="stylesheet" href="/css/styles.css">
+  </head>
+  <body>
+    <%- include('../partials/header') %>
+    <main class="page-shell detail-shell">
+      <a class="back-link" href="/">← Каталогқа оралу</a>
+      <article class="startup-detail">
+        <img class="detail-cover" src="/startups/<%= startup.id %>/cover" alt="<%= startup.title %> жобасының мұқабасы">
+        <div class="detail-content">
+          <p class="card-category"><%= startup.category %></p>
+          <h1><%= startup.title %></h1>
+          <p class="detail-short"><%= startup.short_description %></p>
+          <div class="detail-meta">
+            <span>Автор: <strong><%= startup.author_name %></strong></span>
+            <span><%= startup.views_count %> қаралым</span>
+          </div>
+          <p class="detail-price"><%= formattedPrice %> ₸</p>
+          <div class="detail-description"><%= startup.description %></div>
+          <section class="contact-panel">
+            <% if (!currentUser) { %>
+              <p>Авторға хабарлама жіберу үшін аккаунтыңызға кіріңіз.</p>
+              <a class="button-primary" href="/login">Кіру</a>
+            <% } else if (isOwner) { %>
+              <p>Бұл сіздің жобаңыз.</p>
+              <a class="button-secondary" href="/startups/<%= startup.id %>/edit">Жобаны өңдеу</a>
+            <% } else { %>
+              <p>Жоба туралы сұрақтарыңызды авторға тікелей жіберіңіз.</p>
+              <form action="/startups/<%= startup.id %>/chat" method="post">
+                <button class="button-primary" type="submit">Авторға хабарлама жазу</button>
+              </form>
+            <% } %>
+          </section>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

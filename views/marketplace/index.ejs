@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Маңғыстау облысының стартаптары мен цифрлық өнімдері.">
+    <title><%= pageTitle %> — СТАРТАП МАҢҒЫСТАУ</title>
+    <link rel="stylesheet" href="/css/styles.css">
+  </head>
+  <body>
+    <%- include('../partials/header') %>
+    <main class="page-shell marketplace-shell">
+      <section class="marketplace-intro">
+        <p class="eyebrow">Маңғыстау жастарының жобалары</p>
+        <h1>Идеялар мен мүмкіндіктер бір жерде.</h1>
+        <p class="form-intro">Аймақтың мақұлданған стартаптарын қарап, өзіңізге қажет жобаны табыңыз.</p>
+        <% if (currentUser) { %>
+          <a class="button-primary" href="/startups/new">Стартап жариялау</a>
+        <% } else { %>
+          <a class="button-primary" href="/register">Жобаңызды жариялау үшін тіркеліңіз</a>
+        <% } %>
+      </section>
+
+      <section class="catalog-section" aria-labelledby="catalog-title">
+        <div class="catalog-heading">
+          <div>
+            <p class="eyebrow">Жобалар каталогы</p>
+            <h2 id="catalog-title">Стартаптар</h2>
+          </div>
+          <p class="result-count"><%= startups.length %> жоба</p>
+        </div>
+
+        <form action="/" method="get" class="filter-bar">
+          <label class="filter-search">Іздеу
+            <input name="q" type="search" maxlength="100" value="<%= filters.q %>" placeholder="Атауы немесе сипаттамасы">
+          </label>
+          <label>Санат
+            <select name="category">
+              <option value="">Барлық санат</option>
+              <% categories.forEach((category) => { %>
+                <option value="<%= category %>" <%= filters.category === category ? 'selected' : '' %>><%= category %></option>
+              <% }) %>
+            </select>
+          </label>
+          <label>Сұрыптау
+            <select name="sort">
+              <option value="newest" <%= filters.sort === 'newest' ? 'selected' : '' %>>Жаңалары</option>
+              <option value="price_asc" <%= filters.sort === 'price_asc' ? 'selected' : '' %>>Бағасы: арзанырақтан</option>
+              <option value="price_desc" <%= filters.sort === 'price_desc' ? 'selected' : '' %>>Бағасы: қымбатырақтан</option>
+              <option value="popular" <%= filters.sort === 'popular' ? 'selected' : '' %>>Танымалдығы</option>
+            </select>
+          </label>
+          <div class="filter-actions">
+            <button class="button-primary" type="submit">Қолдану</button>
+            <a class="reset-link" href="/">Тазарту</a>
+          </div>
+        </form>
+
+        <% if (startups.length === 0) { %>
+          <div class="empty-state catalog-empty">
+            <h3>Сәйкес жобалар табылмады</h3>
+            <p>Іздеу сөзін өзгертіңіз немесе басқа санатты таңдаңыз. Мақұлданған жобалар осы жерде көрсетіледі.</p>
+          </div>
+        <% } else { %>
+          <div class="marketplace-grid">
+            <% startups.forEach((startup) => { %>
+              <article class="marketplace-card">
+                <a class="card-cover-link" href="/startups/<%= startup.id %>">
+                  <img class="card-cover" src="/startups/<%= startup.id %>/cover" alt="<%= startup.title %> жобасының мұқабасы" loading="lazy">
+                </a>
+                <div class="card-body">
+                  <p class="card-category"><%= startup.category %></p>
+                  <h3><a href="/startups/<%= startup.id %>"><%= startup.title %></a></h3>
+                  <p class="card-description"><%= startup.short_description %></p>
+                  <div class="card-meta">
+                    <span>Автор: <%= startup.author_name %></span>
+                    <span><%= new Intl.NumberFormat('kk-KZ').format(startup.price_kzt) %> ₸</span>
+                  </div>
+                  <a class="card-more" href="/startups/<%= startup.id %>">Жоба туралы толығырақ <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+            <% }) %>
+          </div>
+        <% } %>
+      </section>
+    </main>
+  </body>
+</html>
