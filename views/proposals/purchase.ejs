@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= pageTitle %> — СТАРТАП МАҢҒЫСТАУ</title>
+    <link rel="stylesheet" href="/css/styles.css">
+  </head>
+  <body>
+    <%- include('../partials/header') %>
+    <main class="page-shell purchase-shell">
+      <section class="form-card purchase-card">
+        <p class="eyebrow">САТЫП АЛУ</p>
+        <h1>Авторға ұсыныс жіберу</h1>
+        <div class="purchase-project-summary">
+          <span>Жоба</span>
+          <strong><%= startup.title %></strong>
+          <span>Автор: <%= startup.author_name %></span>
+          <span class="purchase-project-price"><%= formattedPrice %> ₸</span>
+        </div>
+        <p class="form-intro">Хабарыңыз авторға ішкі чат арқылы жіберіледі. Баға мен шарттарды чатта талқылай аласыз.</p>
+        <% if (error) { %><p class="notice notice-error" role="alert"><%= error %></p><% } %>
+        <form action="/startups/<%= startup.id %>/purchase" method="post" class="form-stack">
+          <label class="field" for="purchase-message">Авторға хабарлама
+            <textarea id="purchase-message" name="message" rows="5" maxlength="2000" required><%= message %></textarea>
+          </label>
+          <span class="field-hint">2000 таңбаға дейін. Төлем сайттан тыс талқыланады.</span>
+          <button class="button-primary" type="submit">Сатып алу ұсынысын жіберу</button>
+        </form>
+        <a class="purchase-back-link" href="/startups/<%= startup.id %>">Жоба бетіне оралу</a>
+      </section>
+    </main>
+  </body>
+</html>

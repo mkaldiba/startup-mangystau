@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= pageTitle %> — СТАРТАП МАҢҒЫСТАУ</title>
+    <link rel="stylesheet" href="/css/styles.css">
+  </head>
+  <body>
+    <%- include('../partials/header') %>
+    <main class="page-shell">
+      <section class="form-card proposals-card">
+        <p class="eyebrow">Жобалар бойынша байланыс</p>
+        <h1>Менің ұсыныстарым</h1>
+        <% if (proposals.length === 0) { %>
+          <p class="empty-state">Әзірге сатып алу немесе инвестиция ұсыныстары жоқ.</p>
+          <a class="button-secondary" href="/">Жобаларды қарау</a>
+        <% } else { %>
+          <div class="startup-list proposal-list">
+            <% proposals.forEach((proposal) => { %>
+              <article class="startup-row proposal-row">
+                <div>
+                  <h2><%= proposal.type === 'investment' ? 'Инвестициялық ұсыныс' : 'Сатып алу ұсынысы' %></h2>
+                  <p><strong><%= proposal.startup_title %></strong></p>
+                  <p class="proposal-summary">
+                    <%= proposal.sender_id === currentUserId ? 'Сіз жібердіңіз' : 'Сізге келді' %>
+                    · <%= proposal.other_name %>
+                    <% if (proposal.amount_kzt) { %> · <%= new Intl.NumberFormat('kk-KZ').format(proposal.amount_kzt) %> ₸<% } %>
+                  </p>
+                  <p><%= proposal.message %></p>
+                  <span class="status-badge status-<%= proposal.status %>"><%= { pending: 'Жауап күтілуде', accepted: 'Қабылданды', rejected: 'Қабылданбады', withdrawn: 'Кері қайтарылды' }[proposal.status] %></span>
+                </div>
+                <div class="startup-row-actions">
+                  <a class="button-secondary" href="/chats/<%= proposal.chat_id %>">Чатқа өту</a>
+                </div>
+              </article>
+            <% }) %>
+          </div>
+        <% } %>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,50 +1,39 @@
-<!doctype html>
-<html lang="kk">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><%= pageTitle %> — СТАРТАП МАҢҒЫСТАУ</title>
-    <link rel="stylesheet" href="/css/styles.css">
-  </head>
-  <body>
-    <%- include('../partials/header') %>
-    <main class="page-shell admin-shell">
-      <section class="admin-heading">
-        <p class="eyebrow">Әкімші бөлімі</p>
-        <h1>Тексеруді күтіп тұрған жобалар</h1>
-        <p class="form-intro">Мақұлданған жобалар ғана маркетплейсте жарияланады.</p>
-        <% if (message) { %><p class="notice notice-success"><%= message %></p><% } %>
-        <% if (error) { %><p class="notice notice-error"><%= error %></p><% } %>
-      </section>
-      <% if (startups.length === 0) { %>
-        <p class="empty-state">Тексеруді күтіп тұрған жоба жоқ.</p>
-      <% } else { %>
-        <div class="moderation-list">
-          <% startups.forEach((startup) => { %>
-            <article class="moderation-card">
-              <img class="moderation-cover" src="/startups/<%= startup.id %>/cover" alt="<%= startup.title %> жобасының мұқабасы">
-              <div class="moderation-content">
-                <p class="eyebrow"><%= startup.category %></p>
-                <h2><%= startup.title %></h2>
-                <p class="muted">Автор: <%= startup.author_name %></p>
-                <p><%= startup.short_description %></p>
-                <p class="moderation-description"><%= startup.description %></p>
-                <p class="price"><%= new Intl.NumberFormat('kk-KZ').format(startup.price_kzt) %> ₸</p>
-                <% if (startup.document_path) { %><a href="/startups/<%= startup.id %>/document">PDF құжатын жүктеу</a><% } %>
-                <div class="moderation-actions">
-                  <form action="/admin/startups/<%= startup.id %>/approve" method="post">
-                    <button class="button-primary" type="submit">Мақұлдау</button>
-                  </form>
-                  <form action="/admin/startups/<%= startup.id %>/reject" method="post" class="reject-form">
-                    <input name="rejection_note" type="text" maxlength="500" placeholder="Қабылдамау себебі (қалауыңыз бойынша)">
-                    <button class="button-danger" type="submit">Қабылдамау</button>
-                  </form>
-                </div>
-              </div>
-            </article>
-          <% }) %>
+<%- include('partials/header', { requestPath: '/admin/startups' }) %>
+<section class="admin-review-heading">
+  <p class="admin-kicker">МОДЕРАЦИЯ</p>
+  <h1>Жобаларды тексеру</h1>
+  <p>Мақұлданған жобалар ғана маркетплейсте жарияланады.</p>
+  <% if (message) { %><p class="admin-notice admin-notice-success"><%= message %></p><% } %>
+  <% if (error) { %><p class="admin-notice admin-notice-error" role="alert"><%= error %></p><% } %>
+</section>
+
+<% if (startups.length === 0) { %>
+  <p class="admin-empty">Тексеруді күтіп тұрған жоба жоқ.</p>
+<% } else { %>
+  <section class="admin-moderation-list" aria-label="Тексеруді күтіп тұрған жобалар">
+    <% startups.forEach((startup) => { %>
+      <article class="admin-moderation-card">
+        <img class="admin-moderation-cover" src="/startups/<%= startup.id %>/cover" alt="<%= startup.title %> жобасының мұқабасы">
+        <div class="admin-moderation-content">
+          <p class="admin-category"><%= startup.category %></p>
+          <h2><%= startup.title %></h2>
+          <p>Автор: <strong><%= startup.author_name %></strong></p>
+          <p><%= startup.short_description %></p>
+          <p class="admin-description"><%= startup.description %></p>
+          <p class="admin-price"><%= new Intl.NumberFormat('kk-KZ').format(startup.price_kzt) %> ₸</p>
+          <% if (startup.document_path) { %><p><a class="admin-document-link" href="/startups/<%= startup.id %>/document">PDF құжатын жүктеу</a></p><% } %>
+          <div class="admin-review-actions">
+            <form action="/admin/startups/<%= startup.id %>/approve" method="post">
+              <button class="admin-approve-button" type="submit">Мақұлдау</button>
+            </form>
+            <form action="/admin/startups/<%= startup.id %>/reject" method="post" class="admin-reject-form">
+              <input name="rejection_note" type="text" maxlength="500" placeholder="Қабылдамау себебі (қалауыңыз бойынша)" aria-label="Қабылдамау себебі">
+              <button class="admin-reject-button" type="submit">Қабылдамау</button>
+            </form>
+          </div>
         </div>
-      <% } %>
-    </main>
-  </body>
-</html>
+      </article>
+    <% }) %>
+  </section>
+<% } %>
+<%- include('partials/footer') %>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= pageTitle %> — СТАРТАП МАҢҒЫСТАУ</title>
+    <link rel="stylesheet" href="/css/admin.css">
+  </head>
+  <body class="admin-login-page">
+    <main class="admin-login-shell">
+      <a class="login-brand" href="/">СТАРТАП <span>МАҢҒЫСТАУ</span></a>
+      <section class="admin-login-card">
+        <span class="login-emblem" aria-hidden="true">Ә</span>
+        <p class="admin-kicker">ҚОРҒАЛҒАН БӨЛІМ</p>
+        <h1>Әкімші ретінде кіру</h1>
+        <p class="admin-login-intro">Бұл кіру беті тек әкімші аккаунтына арналған.</p>
+        <% if (error) { %><p class="admin-login-error" role="alert"><%= error %></p><% } %>
+        <form action="/admin/login" method="post" class="admin-login-form">
+          <label for="admin-email">Әкімші email мекенжайы</label>
+          <input id="admin-email" name="email" type="email" value="<%= email %>" autocomplete="username" required>
+          <label for="admin-password">Құпиясөз</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+          <button type="submit">Әкімші панеліне кіру <span aria-hidden="true">→</span></button>
+        </form>
+        <a class="back-to-site" href="/login">Пайдаланушы кіру бетіне оралу</a>
+      </section>
+      <p class="admin-login-note">Әкімші аккаунттары ашық тіркелу арқылы жасалмайды.</p>
+    </main>
+  </body>
+</html>

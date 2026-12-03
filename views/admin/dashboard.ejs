@@ -1,0 +1,30 @@
+<%- include('partials/header', { requestPath: '/admin' }) %>
+<section class="admin-page-heading">
+  <p class="admin-kicker">БАСҚАРУ</p>
+  <h1>Әкімші панелі</h1>
+  <p>Жобаларды тексеріп, маркетплейстің жұмысын басқарыңыз.</p>
+</section>
+
+<section class="admin-shortcuts" aria-label="Әкімші құралдары">
+  <a class="admin-shortcut" href="/admin/startups">
+    <span class="shortcut-icon" aria-hidden="true">01</span>
+    <span><strong>Жобаларды тексеру</strong><small>Жаңа жобаларды қарап, жариялау туралы шешім қабылдаңыз.</small></span>
+    <span class="shortcut-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="admin-shortcut" href="/admin/users">
+    <span class="shortcut-icon" aria-hidden="true">02</span>
+    <span><strong>Қолданушыларды басқару</strong><small>Аккаунттарды қарап, қажет болғанда уақытша бұғаттаңыз.</small></span>
+    <span class="shortcut-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="admin-shortcut" href="/admin/statistics">
+    <span class="shortcut-icon" aria-hidden="true">03</span>
+    <span><strong>Сайт статистикасы</strong><small>SQLite деректерінен қалыптасқан көрсеткіштерді қараңыз.</small></span>
+    <span class="shortcut-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="admin-shortcut admin-shortcut-muted" href="/" aria-label="Пайдаланушы сайтына өту">
+    <span class="shortcut-icon" aria-hidden="true">↗</span>
+    <span><strong>Пайдаланушы сайтын ашу</strong><small>Маркетплейс бетіне өтіңіз.</small></span>
+    <span class="shortcut-arrow" aria-hidden="true">→</span>
+  </a>
+</section>
+<%- include('partials/footer') %>

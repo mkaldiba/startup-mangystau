@@ -196,6 +196,97 @@ body {
   width: min(100%, 620px);
 }
 
+.purchase-card {
+  width: min(100%, 680px);
+}
+
+.purchase-project-summary {
+  display: grid;
+  gap: 5px;
+  margin: 22px 0;
+  padding: 16px 18px;
+  border: 1px solid #e1e9e1;
+  border-radius: 13px;
+  background: #f7faf6;
+}
+
+.purchase-project-summary > span:first-child,
+.purchase-project-summary > span:nth-child(3) {
+  color: #718077;
+  font-size: 0.83rem;
+}
+
+.purchase-project-summary strong {
+  color: #203a30;
+  font-size: 1.05rem;
+}
+
+.purchase-project-summary .purchase-project-price {
+  margin-top: 6px;
+  color: #285d49;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.purchase-card textarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 12px 14px;
+  border: 1px solid #dce3dc;
+  border-radius: 10px;
+  outline: none;
+  color: #172b2a;
+  background: #fff;
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.purchase-card textarea:focus {
+  border-color: #478264;
+  box-shadow: 0 0 0 3px rgba(71, 130, 100, 0.14);
+}
+
+.purchase-back-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: #285d49;
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.purchase-back-link:hover {
+  text-decoration: underline;
+}
+
+.purchase-button {
+  margin-bottom: 6px;
+}
+
+.investment-button {
+  margin-bottom: 6px;
+}
+
+.proposal-list {
+  display: grid;
+  gap: 12px;
+}
+
+.proposal-row {
+  align-items: flex-start;
+}
+
+.proposal-row p {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.proposal-row .proposal-summary {
+  color: #647169;
+  font-size: 0.9rem;
+}
+
 .form-card h1 {
   font-size: clamp(2rem, 6vw, 3.1rem);
   letter-spacing: -0.055em;
@@ -1088,6 +1179,71 @@ body {
 .conversation-empty {
   margin: auto;
   color: #7c8981;
+}
+
+.chat-proposals {
+  display: grid;
+  gap: 12px;
+  padding: 0 24px 18px;
+}
+
+.chat-proposals h2 {
+  margin: 0;
+  color: #34463d;
+  font-size: 1.1rem;
+}
+
+.chat-proposal-card {
+  padding: 16px;
+  border: 1px solid #dfe8dc;
+  border-radius: 14px;
+  background: #f7faf6;
+}
+
+.chat-proposal-heading,
+.proposal-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.chat-proposal-heading {
+  color: #285d49;
+}
+
+.chat-proposal-card > p {
+  margin: 10px 0;
+  color: #52615a;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.proposal-action-hint {
+  font-size: 0.9rem;
+}
+
+.proposal-actions {
+  justify-content: flex-start;
+  margin-top: 12px;
+}
+
+.proposal-actions form,
+.proposal-withdraw-form {
+  margin: 0;
+}
+
+.proposal-actions button,
+.proposal-withdraw-form button {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 0.88rem;
+}
+
+.proposal-withdraw-form {
+  margin-top: 12px;
 }
 
 .message-form {

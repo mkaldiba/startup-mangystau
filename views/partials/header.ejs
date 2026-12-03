@@ -2,8 +2,9 @@
   <a class="brand" href="/">СТАРТАП <span>МАҢҒЫСТАУ</span></a>
   <nav class="site-nav" aria-label="Негізгі мәзір">
     <% if (currentUser) { %>
-      <% if (currentUser.role === 'admin') { %><a href="/admin/startups">Модерация</a><% } %>
+      <% if (currentUser.role === 'admin') { %><a href="/admin">Әкімші панелі</a><% } %>
       <a class="messages-nav" href="/chats">Хабарламалар<span class="unread-badge" data-unread-count hidden>0</span></a>
+      <a href="/proposals">Ұсыныстарым</a>
       <a href="/profile">Жеке кабинет</a>
       <form action="/logout" method="post" class="nav-form">
         <button class="nav-link" type="submit">Шығу</button>

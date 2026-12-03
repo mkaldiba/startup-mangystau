@@ -31,7 +31,9 @@ function renderLogin(res, identifier, error, status = 400) {
 }
 
 router.get('/register', (req, res) => {
-  if (req.session.user) return res.redirect('/profile');
+  if (req.session.user) {
+    return res.redirect(req.session.user.role === 'admin' ? '/admin' : '/profile');
+  }
 
   renderRegistration(res, { name: '', email: '', phone: '' }, null, 200);
 });
@@ -83,7 +85,9 @@ router.post('/register', async (req, res, next) => {
 });
 
 router.get('/login', (req, res) => {
-  if (req.session.user) return res.redirect('/profile');
+  if (req.session.user) {
+    return res.redirect(req.session.user.role === 'admin' ? '/admin' : '/profile');
+  }
 
   const message = req.query.registered === '1'
     ? 'Тіркелу сәтті аяқталды. Енді аккаунтыңызға кіре аласыз.'
@@ -103,7 +107,8 @@ router.post('/login', async (req, res, next) => {
     ? findUserByEmail.get(normalized)
     : findUserByPhone.get(normalized);
 
-  if (!user || !(await bcrypt.compare(password, user.password_hash))) {
+  const passwordMatches = user ? await bcrypt.compare(password, user.password_hash) : false;
+  if (!user || !passwordMatches || user.role !== 'user' || user.is_active !== 1) {
     return renderLogin(res, identifier, 'Деректер сәйкес келмейді. Email не телефон мен құпиясөзді тексеріңіз.', 401);
   }
 

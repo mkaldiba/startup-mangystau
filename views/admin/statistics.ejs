@@ -1,0 +1,22 @@
+<%- include('partials/header', { requestPath: '/admin/statistics' }) %>
+<section class="admin-review-heading">
+  <p class="admin-kicker">ДЕРЕКТЕР</p>
+  <h1>Сайт статистикасы</h1>
+  <p>Көрсеткіштер белсенді SQLite деректер базасынан есептеледі.</p>
+</section>
+
+<section class="admin-stat-grid" aria-label="Сайт көрсеткіштері">
+  <article class="admin-stat-card admin-stat-primary"><span>Тіркелген қолданушылар</span><strong><%= statistics.users %></strong><small>Белсенді: <%= statistics.active_users %> · Бұғатталған: <%= statistics.blocked_users %></small></article>
+  <article class="admin-stat-card"><span>Барлық жобалар</span><strong><%= statistics.startups %></strong><small>Платформадағы жобалар саны</small></article>
+  <article class="admin-stat-card"><span>Модерацияда</span><strong><%= statistics.pending_startups %></strong><small>Әкімші тексеруін күтуде</small></article>
+  <article class="admin-stat-card"><span>Мақұлданған жобалар</span><strong><%= statistics.approved_startups %></strong><small>Маркетплейсте көрсетіледі</small></article>
+  <article class="admin-stat-card"><span>Қабылданбаған жобалар</span><strong><%= statistics.rejected_startups %></strong><small>Модерация нәтижесі</small></article>
+  <article class="admin-stat-card"><span>Диалог бастаған сатып алушылар</span><strong><%= statistics.chat_buyers %></strong><small>Кемінде бір диалог ашқан бірегей қолданушы</small></article>
+  <article class="admin-stat-card"><span>Сатып алу ұсынысын жасағандар</span><strong><%= statistics.purchase_buyers %></strong><small>Ұсыныс жіберген бірегей қолданушылар</small></article>
+  <article class="admin-stat-card"><span>Сатып алу ұсыныстары</span><strong><%= statistics.purchase_proposals %></strong><small>SQLite базасындағы ұсыныстар саны</small></article>
+  <article class="admin-stat-card"><span>Инвестициялық ұсыныстар</span><strong><%= statistics.investment_proposals %></strong><small>SQLite базасындағы ұсыныстар саны</small></article>
+  <article class="admin-stat-card"><span>Диалогтар</span><strong><%= statistics.chats %></strong><small>Сатушы мен қызығушылық танытқан қолданушы арасында</small></article>
+</section>
+
+<p class="admin-stat-note">Ұсыныстардың саны SQLite деректер базасынан есептеледі.</p>
+<%- include('partials/footer') %>

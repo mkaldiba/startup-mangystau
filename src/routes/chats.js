@@ -9,6 +9,14 @@ const getChatForUser = db.prepare(`
   FROM chats
   WHERE id = ? AND (buyer_id = ? OR seller_id = ?)
 `);
+const getProposalsForChat = db.prepare(`
+  SELECT proposals.*, sender.name AS sender_name, recipient.name AS recipient_name
+  FROM proposals
+  JOIN users AS sender ON sender.id = proposals.sender_id
+  JOIN users AS recipient ON recipient.id = proposals.recipient_id
+  WHERE proposals.chat_id = ?
+  ORDER BY proposals.created_at ASC, proposals.id ASC
+`);
 const countUnreadForUser = db.prepare(`
   SELECT COUNT(*) AS count
   FROM messages
@@ -19,7 +27,7 @@ const countUnreadForUser = db.prepare(`
 `);
 
 function requireApiAuth(req, res, next) {
-  if (!req.session.user) return res.status(401).json({ error: 'Кіру қажет.' });
+  if (!req.session?.user) return res.status(401).json({ error: 'Кіру қажет.' });
   next();
 }
 
@@ -88,14 +96,21 @@ router.get('/chats/:id', requireAuth, (req, res) => {
     WHERE messages.chat_id = ?
     ORDER BY messages.id ASC
   `).all(chat.id);
+  const proposals = getProposalsForChat.all(chat.id);
 
   res.render('chats/show', {
     pageTitle: details.startup_title,
     chat: details,
     messages,
+    proposals,
     currentUserId: userId,
     lastMessageId: messages.at(-1)?.id || 0,
     error: req.query.error === 'invalid-message' ? 'Хабарлама бос болмауы және 5000 таңбадан аспауы керек.' : null,
+    notice: req.query.purchase === 'sent'
+      ? 'Сатып алу ұсынысы авторға жіберілді.'
+      : req.query.investment === 'sent' ? 'Инвестициялық ұсыныс авторға жіберілді.'
+        : req.query.proposal === 'updated' ? 'Ұсыныстың күйі жаңартылды.' : null,
+    proposalError: req.query.proposal === 'already-updated' ? 'Ұсыныстың күйі басқа қатысушы арқылы өзгертілді.' : null,
   });
 });
 

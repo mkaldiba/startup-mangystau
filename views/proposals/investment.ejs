@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= pageTitle %> — СТАРТАП МАҢҒЫСТАУ</title>
+    <link rel="stylesheet" href="/css/styles.css">
+  </head>
+  <body>
+    <%- include('../partials/header') %>
+    <main class="page-shell purchase-shell">
+      <section class="form-card purchase-card">
+        <p class="eyebrow">Инвестиция</p>
+        <h1>Инвестиция ұсыну</h1>
+        <div class="purchase-project-summary">
+          <span>Жоба</span>
+          <strong><%= startup.title %></strong>
+          <span>Автор: <%= startup.author_name %></span>
+        </div>
+        <p class="form-intro">Ұсынысыңыз жоба авторына ішкі чат арқылы жіберіледі. Қаржыландыру сомасы мен шарттарын чатта талқылауға болады.</p>
+        <% if (error) { %><p class="notice notice-error" role="alert"><%= error %></p><% } %>
+        <form action="/startups/<%= startup.id %>/investment" method="post" class="form-stack">
+          <label class="field" for="investment-amount">Ұсынылатын сома (теңге)
+            <input id="investment-amount" name="amount_kzt" type="number" min="1" max="9007199254740991" step="1" value="<%= values.amount_kzt %>" inputmode="numeric" required>
+          </label>
+          <label class="field" for="investment-message">Авторға хабарлама
+            <textarea id="investment-message" name="message" rows="5" maxlength="2000" required><%= values.message %></textarea>
+          </label>
+          <span class="field-hint">Сома теңгемен, бүтін сан түрінде енгізіледі. Сайтта төлем жасалмайды.</span>
+          <button class="button-primary" type="submit">Инвестиция ұсынысын жіберу</button>
+        </form>
+        <a class="purchase-back-link" href="/startups/<%= startup.id %>">Жоба бетіне оралу</a>
+      </section>
+    </main>
+  </body>
+</html>

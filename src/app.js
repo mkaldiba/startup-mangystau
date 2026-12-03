@@ -7,6 +7,8 @@ const startupRoutes = require('./routes/startups');
 const adminRoutes = require('./routes/admin');
 const chatRoutes = require('./routes/chats');
 const marketplaceRoutes = require('./routes/marketplace');
+const proposalRoutes = require('./routes/proposals');
+const { refreshSessionUser } = require('./middleware/auth');
 const { renderStatus, notFound } = require('./utils/http-responses');
 
 if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32 || process.env.SESSION_SECRET.includes('replace-this')) {
@@ -32,16 +34,14 @@ app.use(session({
   },
 }));
 
-app.use((req, res, next) => {
-  res.locals.currentUser = req.session.user || null;
-  next();
-});
+app.use(refreshSessionUser);
 
 app.use(authRoutes);
 app.use(profileRoutes);
 app.use(startupRoutes);
 app.use(adminRoutes);
 app.use(chatRoutes);
+app.use(proposalRoutes);
 app.use(marketplaceRoutes);
 
 app.use((req, res) => {

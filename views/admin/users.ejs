@@ -1,0 +1,55 @@
+<%- include('partials/header', { requestPath: '/admin/users' }) %>
+<section class="admin-review-heading">
+  <p class="admin-kicker">АККАУНТТАР</p>
+  <h1>Қолданушыларды басқару</h1>
+  <p>Аккаунт күйін басқарыңыз. Әкімші аккаунттары бұл беттен өзгертілмейді.</p>
+  <% if (message) { %><p class="admin-notice admin-notice-success" role="status"><%= message %></p><% } %>
+  <% if (error) { %><p class="admin-notice admin-notice-error" role="alert"><%= error %></p><% } %>
+</section>
+
+<form class="admin-user-filters" action="/admin/users" method="get">
+  <label>Іздеу
+    <input type="search" name="q" value="<%= filters.q %>" maxlength="100" placeholder="Аты, email немесе телефон">
+  </label>
+  <label>Аккаунт күйі
+    <select name="status">
+      <option value="all" <%= filters.status === 'all' ? 'selected' : '' %>>Барлығы</option>
+      <option value="active" <%= filters.status === 'active' ? 'selected' : '' %>>Белсенді</option>
+      <option value="blocked" <%= filters.status === 'blocked' ? 'selected' : '' %>>Бұғатталған</option>
+    </select>
+  </label>
+  <button type="submit">Сүзу</button>
+</form>
+
+<% if (users.length === 0) { %>
+  <p class="admin-empty">Сүзгіге сәйкес қолданушы табылмады.</p>
+<% } else { %>
+  <div class="admin-user-list">
+    <% users.forEach((user) => { %>
+      <article class="admin-user-card">
+        <div class="admin-user-main">
+          <div class="admin-user-avatar" aria-hidden="true"><%= user.name.slice(0, 1).toLocaleUpperCase('kk') %></div>
+          <div class="admin-user-details">
+            <h2><%= user.name %></h2>
+            <p><%= user.email || 'Email көрсетілмеген' %></p>
+            <p><%= user.phone || 'Телефон көрсетілмеген' %></p>
+          </div>
+        </div>
+        <div class="admin-user-meta">
+          <span class="admin-user-role"><%= user.role === 'admin' ? 'Әкімші' : 'Қолданушы' %></span>
+          <span class="admin-user-status <%= user.is_active ? 'is-active' : 'is-blocked' %>"><%= user.is_active ? 'Белсенді' : 'Бұғатталған' %></span>
+          <time><%= user.created_at %></time>
+        </div>
+        <% if (user.role === 'user') { %>
+          <form action="/admin/users/<%= user.id %>/status" method="post" class="admin-user-action">
+            <input type="hidden" name="is_active" value="<%= user.is_active ? '0' : '1' %>">
+            <button class="<%= user.is_active ? 'admin-reject-button' : 'admin-approve-button' %>" type="submit"><%= user.is_active ? 'Бұғаттау' : 'Қайта қосу' %></button>
+          </form>
+        <% } else { %>
+          <span class="admin-protected-label">Әкімші қорғалған</span>
+        <% } %>
+      </article>
+    <% }) %>
+  </div>
+<% } %>
+<%- include('partials/footer') %>

@@ -32,6 +32,8 @@
               <a class="button-secondary" href="/startups/<%= startup.id %>/edit">Жобаны өңдеу</a>
             <% } else { %>
               <p>Жоба туралы сұрақтарыңызды авторға тікелей жіберіңіз.</p>
+              <a class="button-primary purchase-button" href="/startups/<%= startup.id %>/purchase">Сатып алу</a>
+              <a class="button-secondary investment-button" href="/startups/<%= startup.id %>/investment">Инвестиция ұсыну</a>
               <form action="/startups/<%= startup.id %>/chat" method="post">
                 <button class="button-primary" type="submit">Авторға хабарлама жазу</button>
               </form>

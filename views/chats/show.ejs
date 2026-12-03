@@ -37,6 +37,41 @@
             </li>
           <% }) %>
         </ol>
+        <% if (proposals.length > 0) { %>
+          <section class="chat-proposals" aria-labelledby="chat-proposals-title">
+            <h2 id="chat-proposals-title">Ұсыныстар</h2>
+            <% proposals.forEach((proposal) => { %>
+              <article class="chat-proposal-card" data-proposal-id="<%= proposal.id %>">
+                <div class="chat-proposal-heading">
+                  <strong><%= proposal.type === 'investment' ? 'Инвестициялық ұсыныс' : 'Сатып алу ұсынысы' %></strong>
+                  <% if (proposal.amount_kzt) { %><strong><%= new Intl.NumberFormat('kk-KZ').format(proposal.amount_kzt) %> ₸</strong><% } %>
+                </div>
+                <p><%= proposal.message %></p>
+                <span class="status-badge status-<%= proposal.status %>"><%= { pending: 'Жауап күтілуде', accepted: 'Қабылданды', rejected: 'Қабылданбады', withdrawn: 'Кері қайтарылды' }[proposal.status] %></span>
+                <% if (proposal.status === 'pending' && proposal.recipient_id === currentUserId) { %>
+                  <p class="proposal-action-hint">Автор ретінде ұсынысқа жауап беріңіз.</p>
+                  <div class="proposal-actions">
+                    <form action="/proposals/<%= proposal.id %>/status" method="post">
+                      <input type="hidden" name="status" value="accepted">
+                      <button class="button-primary" type="submit">Қабылдау</button>
+                    </form>
+                    <form action="/proposals/<%= proposal.id %>/status" method="post">
+                      <input type="hidden" name="status" value="rejected">
+                      <button class="button-secondary" type="submit">Қабылдамау</button>
+                    </form>
+                  </div>
+                <% } else if (proposal.status === 'pending' && proposal.sender_id === currentUserId) { %>
+                  <form action="/proposals/<%= proposal.id %>/status" method="post" class="proposal-withdraw-form">
+                    <input type="hidden" name="status" value="withdrawn">
+                    <button class="button-secondary" type="submit">Ұсынысты кері қайтару</button>
+                  </form>
+                <% } %>
+              </article>
+            <% }) %>
+          </section>
+        <% } %>
+        <% if (notice) { %><p class="notice notice-success" role="status"><%= notice %></p><% } %>
+        <% if (proposalError) { %><p class="notice notice-error" role="alert"><%= proposalError %></p><% } %>
         <% if (error) { %><p class="notice notice-error chat-error" role="alert"><%= error %></p><% } %>
         <p class="notice notice-error chat-error" data-chat-error role="alert" hidden></p>
         <form class="message-form" action="/chats/<%= chat.id %>/messages" method="post" data-message-form>

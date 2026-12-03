@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= pageTitle %> — Әкімші панелі | СТАРТАП МАҢҒЫСТАУ</title>
+    <link rel="stylesheet" href="/css/admin.css">
+  </head>
+  <body class="admin-body">
+    <div class="admin-app">
+      <aside class="admin-sidebar">
+        <a class="admin-brand" href="/admin">СТАРТАП <span>МАҢҒЫСТАУ</span></a>
+        <div class="admin-identity">
+          <span class="admin-role-mark" aria-hidden="true">Ә</span>
+          <div><strong><%= currentUser.name %></strong><span>Әкімші</span></div>
+        </div>
+        <nav class="admin-nav" aria-label="Әкімші мәзірі">
+          <a href="/admin" class="<%= requestPath === '/admin' ? 'is-active' : '' %>">Басты бет</a>
+          <a href="/admin/startups" class="<%= requestPath.startsWith('/admin/startups') ? 'is-active' : '' %>">Жобаларды тексеру</a>
+          <a href="/admin/users" class="<%= requestPath.startsWith('/admin/users') ? 'is-active' : '' %>">Қолданушылар</a>
+          <a href="/admin/statistics" class="<%= requestPath === '/admin/statistics' ? 'is-active' : '' %>">Статистика</a>
+        </nav>
+        <div class="admin-sidebar-bottom">
+          <a href="/">Сайтқа өту</a>
+          <form action="/logout" method="post">
+            <button type="submit">Әкімші аккаунтынан шығу</button>
+          </form>
+        </div>
+      </aside>
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <span>Басқару жүйесі</span>
+          <span class="admin-online"><i aria-hidden="true"></i> Жүйеге кірдіңіз</span>
+        </header>
+        <main class="admin-content">
